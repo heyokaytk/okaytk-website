@@ -15,7 +15,9 @@ Hosting: Cloudflare Workers, deployed via GitHub Actions (`.github/workflows/dep
 Static HTML/CSS (`index.html`, `styles.css`), no frontend framework.
 Build: `npm run build` (`build.js`) generates everything below. Run it before committing whenever events, posts, or the build itself change, and audit the generated output, not just the source. CI does NOT build; generated files are committed.
 - Press kit: edit `press.json` (renders `/press/`; its `clients` list also fills the homepage Clientele grid).
-- Events: edit `events.json` only (times are Halifax local, e.g. `"2026-10-23T17:00"`; `admission` is `free` | `tickets` (+ `ticketUrl`, optional `price`) | `soon`). Never hand-edit event rows or Event schema in `index.html`.
+- Events: edit `events.json` only (times are Halifax local, e.g. `"2026-10-23T17:00"`; `admission` is `free` | `tickets` (+ `ticketUrl`, optional `price`, plus `priceMax` for a range like $10–15) | `soon`). Never hand-edit event rows or Event schema in `index.html`.
+  - Every event gets a `summary`: one short line (about 110 characters max) used for the search-result description, with the date added after it. The full `description` stays on the page. The build warns if `summary` is missing or the result runs past 160 characters.
+  - Event schema `organizer` defaults to "Another OKAY Event"; set `organizer` on an event only to override it.
 - Build outputs: `/events/<slug>/` pages + `event.ics`, `/events/` index (upcoming + past), blog pages from `posts/`, `sitemap.xml`, `llms.txt`, and the homepage regions between `<!-- build:NAME -->` markers (events schema, hero "Next up" badge, events list, newsletter signup, blog teaser).
 - `site.js`: countdown badges, hides events that ended since the last build, hero "Next up", newsletter form submit (Formspree, same endpoint as booking, tagged `_subject: Newsletter signup`).
 - `.assetsignore` keeps source/internal files (CLAUDE.md, build.js, events.json, posts/, docs/) from being served.
@@ -37,7 +39,7 @@ SEO files: `sitemap.xml`, `robots.txt`, Google Search Console verification file 
 
 **Type**: Bebas Neue (`--tk-font-display`) for headings, the name and big numbers; DM Sans 300 (`--tk-font-body`) for everything read in sentences. Small labels are 11–12px uppercase, tracked.
 
-**Shape**: square corners everywhere (buttons, inputs, flyers). The primary action is a solid black square button; there is one per view, and it points at `/#booking` (or the ticket link on event pages).
+**Shape**: square corners everywhere (buttons, inputs, flyers). The primary action is a solid black square button; there is one per content section, and it points at `/#booking` (or the ticket link on event pages). The nav "Book Now" is site chrome and doesn't count. Each event's ticket button is the primary action for that event, so a list of events can show one per event. Black buttons are at least 44px tall.
 
 ---
 

@@ -13,6 +13,8 @@ const DEFAULT_IMAGE = '/IMAGES/hero.jpg';
 const FORM_ACTION = 'https://formspree.io/f/xkodbdwz';
 const BOOKING_EMAIL = 'events@okaytk.com';
 const PRESS_FILE = path.join(__dirname, 'press.json');
+const DEFAULT_ORGANIZER = 'Another OKAY Event'; // events.json `organizer` overrides per event
+const META_MAX = 160; // search results cut meta descriptions around here
 
 const SOCIALS = [
   ['Facebook', 'https://www.facebook.com/okaytk'],
@@ -30,6 +32,36 @@ const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Reads pixel size from a local JPEG, PNG or WebP so <img> tags get width and
+// height (reserves space while loading, no layout shift). Returns '' if unknown.
+function imgDims(src) {
+  if (!src || !src.startsWith('/')) return '';
+  let b;
+  try { b = fs.readFileSync(path.join(__dirname, src)); } catch { return ''; }
+  let w, h;
+  if (b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') { w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+  else if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
+    else if (kind === 'VP8 ') { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
+    else if (kind === 'VP8L') { const n = b.readUInt32LE(21); w = 1 + (n & 0x3fff); h = 1 + ((n >> 14) & 0x3fff); }
+  } else if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length - 9) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return w && h ? ` width="${w}" height="${h}"` : '';
+}
+
+// Adds width/height to local images in rendered Markdown that don't have them.
+function addImgDims(html) {
+  return html.replace(/<img (?![^>]*\bwidth=)([^>]*?)src="([^"]+)"([^>]*)>/g, (m, pre, src, post) => `<img ${pre}src="${src}"${imgDims(src)}${post}>`);
 }
 
 function formatDate(date) {
@@ -168,6 +200,10 @@ function icsFile(e) {
   ].join('\r\n');
 }
 
+function priceLabel(e) {
+  return e.priceMax != null ? `$${e.price}–${e.priceMax}` : `$${e.price}`;
+}
+
 function eventSchema(e) {
   const schema = {
     '@context': 'https://schema.org',
@@ -192,6 +228,7 @@ function eventSchema(e) {
       },
     },
     performer: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'OKAY TK', url: `${SITE_URL}/` },
+    organizer: { '@type': 'Organization', name: e.organizer || DEFAULT_ORGANIZER },
   };
   if (e.end) schema.endDate = isoWithOffset(e.end);
   if (e.admission === 'free') {
@@ -199,7 +236,13 @@ function eventSchema(e) {
     schema.offers = { '@type': 'Offer', url: eventUrl(e), price: '0', priceCurrency: 'CAD', availability: 'https://schema.org/InStock' };
   }
   if (e.admission === 'tickets') {
-    schema.offers = {
+    // A price range (price + priceMax) is an AggregateOffer; a single price is an Offer.
+    schema.offers = e.priceMax != null ? {
+      '@type': 'AggregateOffer',
+      url: e.ticketUrl,
+      lowPrice: String(e.price), highPrice: String(e.priceMax), priceCurrency: 'CAD',
+      availability: 'https://schema.org/InStock',
+    } : {
       '@type': 'Offer',
       url: e.ticketUrl,
       ...(e.price != null && { price: String(e.price), priceCurrency: 'CAD' }),
@@ -226,12 +269,12 @@ function eventDataAttrs(e) {
   return `data-event-date="${e.start.split('T')[0]}" data-event-start="${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}" data-event-end="${endInstant(e).toISOString()}"`;
 }
 
-function eventRow(e) {
+function eventRow(e, level = 3) {
   const venueLine = [e.venue, e.street, e.area, !isPrivate(e) && timeRange(e)].filter(Boolean).map(esc).join(' · ');
   return `  <div class="tk-event-row" data-reveal ${eventDataAttrs(e)} data-event-url="${eventHref(e)}" data-event-short="${esc(`${shortDate(e.start)} · ${e.name}`)}"${e.icon ? ` data-event-icon="${esc(e.icon)}"` : ''}>
     <div class="tk-event-date">${longDate(e.start)}<span class="tk-event-countdown" data-countdown></span></div>
     <div class="tk-event-info">
-      <h3 class="tk-event-name">${eventTitle(e)}${e.icon ? `<span class="tk-event-icon" aria-hidden="true">${esc(e.icon)}</span>` : ''}</h3>
+      <h${level} class="tk-event-name">${eventTitle(e)}${e.icon ? `<span class="tk-event-icon" aria-hidden="true">${esc(e.icon)}</span>` : ''}</h${level}>
       <div class="tk-event-venue">${venueLine}</div>
     </div>
     ${eventCta(e)}
@@ -239,8 +282,9 @@ function eventRow(e) {
 }
 
 // Groups rows under month labels. Each month is wrapped so site.js can hide
-// a label once every event under it has passed.
-function eventList(events) {
+// a label once every event under it has passed. `level` is the heading level
+// for event names: 3 under the homepage's h2, 2 directly under the /events/ h1.
+function eventList(events, level = 3) {
   const groups = [];
   events.forEach(e => {
     const { y, mo } = parseLocal(e.start);
@@ -250,7 +294,7 @@ function eventList(events) {
   });
   return groups.map(g => `<div class="tk-event-group">
   <div class="tk-event-month">${g.month}</div>
-${g.events.map(eventRow).join('\n')}
+${g.events.map(e => eventRow(e, level)).join('\n')}
 </div>`).join('\n');
 }
 
@@ -258,7 +302,7 @@ ${g.events.map(eventRow).join('\n')}
 // once at least one has a flyer; the rest get a type-only card.
 function flyerCard(e) {
   const art = e.flyer
-    ? `<img src="${esc(e.flyer)}" alt="Flyer for ${esc(e.name)}" loading="lazy" decoding="async">`
+    ? `<img src="${esc(e.flyer)}"${imgDims(e.flyer)} alt="Flyer for ${esc(e.name)}" loading="lazy" decoding="async">`
     : `<span class="tk-flyer-blank"><span class="tk-flyer-blank-icon" aria-hidden="true">${e.icon ? esc(e.icon) : ''}</span><span class="tk-flyer-blank-name">${esc(e.name)}</span></span>`;
   if (e.admission === 'tickets') {
     // Ticketed: the flyer opens the event page, the button goes straight to checkout.
@@ -396,7 +440,7 @@ function readPosts() {
         description: data.description,
         slug: data.slug,
         image: data.image,
-        html: marked(content),
+        html: addImgDims(marked(content)),
         excerpt: data.description,
       };
     })
@@ -496,13 +540,19 @@ function readEvents() {
     .sort((a, b) => new Date(isoWithOffset(a.start)) - new Date(isoWithOffset(b.start)));
 }
 
+// Meta description for search results: the short `summary` plus the date.
+// Falls back to the full description; the build warns when it runs long.
+function eventMeta(e) {
+  return `${e.summary || e.description} ${longDate(e.start)}, ${timeRange(e)}.`;
+}
+
 function eventPage(e, isPast) {
   const venueParts = [e.street, e.area].filter(Boolean).map(esc).join(' · ');
   return `<!doctype html>
 <html lang="en">
 ${head({
   title: `${e.name} - ${shortDate(e.start).replace('.', ',')} · OKAY TK`,
-  description: `${e.description} ${longDate(e.start)}, ${timeRange(e)}.`,
+  description: eventMeta(e),
   canonicalUrl: eventUrl(e),
   image: e.image || e.flyer,
   schema: [
@@ -519,7 +569,7 @@ ${nav()}
     <h1 class="tk-post-title">${esc(e.name)}</h1>
     <p class="tk-event-page-when">${longDate(e.start)} · ${timeRange(e)}<span class="tk-event-countdown" data-countdown></span></p>
   </header>
-  ${e.flyer ? `<a href="${esc(e.flyer)}" class="tk-event-page-flyer" target="_blank" rel="noopener"><img src="${esc(e.flyer)}" alt="Flyer for ${esc(e.name)}"></a>` : ''}
+  ${e.flyer ? `<a href="${esc(e.flyer)}" class="tk-event-page-flyer" target="_blank" rel="noopener"><img src="${esc(e.flyer)}"${imgDims(e.flyer)} alt="Flyer for ${esc(e.name)}"></a>` : ''}
   <div class="tk-event-page-grid">
     <div class="tk-event-page-detail">
       <p class="tk-section-label">Where</p>
@@ -529,7 +579,7 @@ ${nav()}
     </div>
     <div class="tk-event-page-detail">
       <p class="tk-section-label">Entry</p>
-      ${e.price != null ? `<p class="tk-event-page-venue">$${e.price}</p>` : ''}
+      ${e.price != null ? `<p class="tk-event-page-venue">${priceLabel(e)}</p>` : ''}
       <div class="tk-event-page-cta">${eventCta(e)}</div>
       <p class="tk-event-page-cal">Add to calendar:
         <a href="/events/${e.slug}/event.ics" download class="tk-section-link">Apple / Outlook</a>
@@ -585,7 +635,7 @@ ${nav()}
       <h1 class="tk-section-title">UPCOMING EVENTS</h1>
     </div>
   </div>
-${upcoming.length ? eventList(upcoming) : '  <p class="tk-events-empty">New dates are on the way. Sign up below to hear first.</p>'}
+${upcoming.length ? eventList(upcoming, 2) : '  <p class="tk-events-empty">New dates are on the way. Sign up below to hear first.</p>'}
 ${signup('events')}
 ${past.length ? `  <div class="tk-section-header">
     <div>
@@ -607,7 +657,7 @@ function pressPage(p) {
 <html lang="en">
 ${head({
   title: 'Press Kit - OKAY TK, Halifax DJ & Event Curator',
-  description: `${p.shortBio} Bio, highlights, clients, tech rider, and press photos.`,
+  description: 'Press kit for OKAY TK, award-winning Halifax DJ and event curator: bio, highlights, clients, tech rider, and press photos.',
   canonicalUrl: `${SITE_URL}/press/`,
   type: 'profile',
   schema: [breadcrumbs([['Home', `${SITE_URL}/`], ['Press Kit', `${SITE_URL}/press/`]])],
@@ -705,8 +755,8 @@ ${nav()}
     <h2 class="tk-press-h2">Press Photos</h2>
     <div class="tk-press-photos">
       ${p.photos.map(([full, preview, alt, label]) => `<figure>
-        <a href="${full}" target="_blank" rel="noopener"><img src="${preview}" alt="${esc(alt)}" loading="lazy" decoding="async"></a>
-        <figcaption><span class="tk-section-label">${esc(label)}</span><a href="${full}" download class="tk-section-link">Download high-res</a></figcaption>
+        <a href="${full}" target="_blank" rel="noopener"><img src="${preview}"${imgDims(preview)} alt="${esc(alt)}" loading="lazy" decoding="async"></a>
+        <figcaption><span class="tk-section-label">${esc(label)}</span><a href="${full}" download class="tk-section-link">Download <span>high-res</span></a></figcaption>
       </figure>`).join('\n      ')}
     </div>
   </section>
@@ -829,6 +879,9 @@ events.filter(e => !isPrivate(e)).forEach(e => {
   fs.writeFileSync(path.join(dir, 'index.html'), eventPage(e, past.includes(e)));
   fs.writeFileSync(path.join(dir, 'event.ics'), icsFile(e));
   console.log(`  ✓ /events/${e.slug}/${past.includes(e) ? ' (past)' : ''}`);
+  if (!e.summary) console.warn(`    ⚠ ${e.slug}: no "summary" in events.json (search results use the full description)`);
+  const metaLen = eventMeta(e).length;
+  if (metaLen > META_MAX) console.warn(`    ⚠ ${e.slug}: meta description is ${metaLen} chars (max ${META_MAX}); shorten "summary"`);
 });
 fs.writeFileSync(path.join(EVENTS_DIR, 'index.html'), eventsIndex(upcoming, past));
 console.log('  ✓ /events/');
