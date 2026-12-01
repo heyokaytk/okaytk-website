@@ -13,6 +13,8 @@ const DEFAULT_IMAGE = '/IMAGES/hero.jpg';
 const FORM_ACTION = 'https://formspree.io/f/xkodbdwz';
 const BOOKING_EMAIL = 'events@okaytk.com';
 const PRESS_FILE = path.join(__dirname, 'press.json');
+const DEFAULT_ORGANIZER = 'Another OKAY Event'; // events.json `organizer` overrides per event
+const META_MAX = 160; // search results cut meta descriptions around here
 
 const SOCIALS = [
   ['Facebook', 'https://www.facebook.com/okaytk'],
@@ -198,6 +200,10 @@ function icsFile(e) {
   ].join('\r\n');
 }
 
+function priceLabel(e) {
+  return e.priceMax != null ? `$${e.price}–${e.priceMax}` : `$${e.price}`;
+}
+
 function eventSchema(e) {
   const schema = {
     '@context': 'https://schema.org',
@@ -222,6 +228,7 @@ function eventSchema(e) {
       },
     },
     performer: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'OKAY TK', url: `${SITE_URL}/` },
+    organizer: { '@type': 'Organization', name: e.organizer || DEFAULT_ORGANIZER },
   };
   if (e.end) schema.endDate = isoWithOffset(e.end);
   if (e.admission === 'free') {
@@ -229,7 +236,13 @@ function eventSchema(e) {
     schema.offers = { '@type': 'Offer', url: eventUrl(e), price: '0', priceCurrency: 'CAD', availability: 'https://schema.org/InStock' };
   }
   if (e.admission === 'tickets') {
-    schema.offers = {
+    // A price range (price + priceMax) is an AggregateOffer; a single price is an Offer.
+    schema.offers = e.priceMax != null ? {
+      '@type': 'AggregateOffer',
+      url: e.ticketUrl,
+      lowPrice: String(e.price), highPrice: String(e.priceMax), priceCurrency: 'CAD',
+      availability: 'https://schema.org/InStock',
+    } : {
       '@type': 'Offer',
       url: e.ticketUrl,
       ...(e.price != null && { price: String(e.price), priceCurrency: 'CAD' }),
@@ -527,13 +540,19 @@ function readEvents() {
     .sort((a, b) => new Date(isoWithOffset(a.start)) - new Date(isoWithOffset(b.start)));
 }
 
+// Meta description for search results: the short `summary` plus the date.
+// Falls back to the full description; the build warns when it runs long.
+function eventMeta(e) {
+  return `${e.summary || e.description} ${longDate(e.start)}, ${timeRange(e)}.`;
+}
+
 function eventPage(e, isPast) {
   const venueParts = [e.street, e.area].filter(Boolean).map(esc).join(' · ');
   return `<!doctype html>
 <html lang="en">
 ${head({
   title: `${e.name} - ${shortDate(e.start).replace('.', ',')} · OKAY TK`,
-  description: `${e.description} ${longDate(e.start)}, ${timeRange(e)}.`,
+  description: eventMeta(e),
   canonicalUrl: eventUrl(e),
   image: e.image || e.flyer,
   schema: [
@@ -560,7 +579,7 @@ ${nav()}
     </div>
     <div class="tk-event-page-detail">
       <p class="tk-section-label">Entry</p>
-      ${e.price != null ? `<p class="tk-event-page-venue">$${e.price}</p>` : ''}
+      ${e.price != null ? `<p class="tk-event-page-venue">${priceLabel(e)}</p>` : ''}
       <div class="tk-event-page-cta">${eventCta(e)}</div>
       <p class="tk-event-page-cal">Add to calendar:
         <a href="/events/${e.slug}/event.ics" download class="tk-section-link">Apple / Outlook</a>
@@ -638,7 +657,7 @@ function pressPage(p) {
 <html lang="en">
 ${head({
   title: 'Press Kit - OKAY TK, Halifax DJ & Event Curator',
-  description: `${p.shortBio} Bio, highlights, clients, tech rider, and press photos.`,
+  description: 'Press kit for OKAY TK, award-winning Halifax DJ and event curator: bio, highlights, clients, tech rider, and press photos.',
   canonicalUrl: `${SITE_URL}/press/`,
   type: 'profile',
   schema: [breadcrumbs([['Home', `${SITE_URL}/`], ['Press Kit', `${SITE_URL}/press/`]])],
@@ -860,6 +879,9 @@ events.filter(e => !isPrivate(e)).forEach(e => {
   fs.writeFileSync(path.join(dir, 'index.html'), eventPage(e, past.includes(e)));
   fs.writeFileSync(path.join(dir, 'event.ics'), icsFile(e));
   console.log(`  ✓ /events/${e.slug}/${past.includes(e) ? ' (past)' : ''}`);
+  if (!e.summary) console.warn(`    ⚠ ${e.slug}: no "summary" in events.json (search results use the full description)`);
+  const metaLen = eventMeta(e).length;
+  if (metaLen > META_MAX) console.warn(`    ⚠ ${e.slug}: meta description is ${metaLen} chars (max ${META_MAX}); shorten "summary"`);
 });
 fs.writeFileSync(path.join(EVENTS_DIR, 'index.html'), eventsIndex(upcoming, past));
 console.log('  ✓ /events/');

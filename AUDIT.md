@@ -9,18 +9,13 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 | Date | Pages clipped on mobile | Tap targets under 44px | HTML errors | Heading-level errors | Raw colours / z-indexes in CSS | Local images without width/height | Broken internal links | Generated output stale |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-01 (before) | 3 (home 320, press 320-360, event pages: flyer covers details) | 197 | 1 | 1 | 20 / 2 | 11 | 0 | No |
-| 2026-12-01 (after) | 0 | 35 (all shimmer CTAs, see Open) | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-01 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
 
 ## Open
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- **Shimmer CTAs are under 44px tall.** Nav "Book Now" (34px), event page "Get Tickets" and "Book Now" (34px), "Sign Me Up" (42px), hero "Book Now" (42px). Their `overflow:hidden` (for the shimmer) clips an invisible hit area, so the only fix is more padding, which makes them about 10px taller. Proposal: vertical padding 9px to 14px on `.tk-nav-cta` and `.tk-event-ticket`, 13px to 14px on the hero and signup buttons. (2026-12-01)
-- **Boxing Day price.** Site says $10. Bloom Tickets now shows Early Bird $10 and General Admission $15. Proposal: show "$10-15" or "From $10", and switch the schema to a price range. (2026-12-01)
-- **Event schema has no `organizer`.** Google lists it as recommended. Needs TK to say who organizes each event (for example "Another Okay Event" or "Bump & Grind" for TK's own nights, the venue for gigs like Garrison Grand or the Wanderers). I can add an optional `organizer` field to events.json and the build. (2026-12-01)
-- **Meta descriptions too long.** Event pages use the full event description plus the date: NYE 526 chars, Boxing Day 373, Bump & Grind Nov 20 266. /press/ is 209. Google cuts them at about 155, so the date never shows. Proposal: an optional short `summary` in events.json for the meta description (falls back to the current text), and shorter /press/ wording. (2026-12-01)
-- **One primary CTA per view.** On desktop the sticky nav "Book Now" and the hero "Book Now" are both on screen. Event pages show nav "Book Now" and "Get Tickets" together, and the homepage flyer wall has one black "Tickets" button per event. Confirm whether the nav button and per-event ticket buttons are allowed; if yes I will move this to Rejected / by design. (2026-12-01)
-- **Booking form has no spam honeypot.** The newsletter forms send a hidden `_gotcha` field to Formspree, the booking form does not. Adding one is invisible to visitors. (2026-12-01)
+- **Em dash in the booking form's thank-you message:** "Thanks — I'll get back to you soon." Proposal: "Thanks! I'll get back to you soon." (2026-12-01)
 
 ### Backlog (agent can do later)
 
@@ -38,9 +33,15 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - 2026-12-01: build.js reads image sizes and adds width/height to flyers (homepage and event pages), press photo previews and images in blog posts, so the page doesn't jump while they load.
 - 2026-12-01: Replaced 20 raw rgba() colours and 2 raw z-indexes in styles.css and the homepage `<style>` with `--tk-*` tokens of the same value (`--tk-bg-rgb`, `--tk-ink-rgb`, `--tk-gold-rgb`, `--tk-black-rgb`, `--tk-white-rgb`, `--tk-z-lift`).
 - 2026-12-01: AUDIT.md added to .assetsignore so the backlog is not served on the live site.
+- 2026-12-01 (TK approved): Black buttons are now 44px tall: nav "Book Now", `.tk-event-ticket` and `.tk-event-ticket-dim` (34px before), hero "Book Now" and "Sign Me Up" (42px before), mobile menu "Book Now" (43px before). Tap targets under 44px: 35 to 0.
+- 2026-12-01 (TK approved): Boxing Day price shows "$10–15". New `priceMax` field in events.json; a range becomes an `AggregateOffer` in the schema.
+- 2026-12-01 (TK approved): Event schema has `organizer`, defaulting to "Another OKAY Event" (override per event with `organizer` in events.json).
+- 2026-12-01 (TK approved): Every event has a short `summary` used for its meta description (all event pages now 102-154 characters, were up to 526). The build warns when `summary` is missing or the description passes 160. /press/ meta description shortened to 120 characters. Documented in CLAUDE.md.
+- 2026-12-01 (TK approved): Booking form has a hidden `_gotcha` honeypot field, like the newsletter forms. `.tk-sr` now keeps its 1px size inside forms that size every input.
 
 ## Rejected / by design
 
+- One primary CTA per view (decided 2026-12-01): the nav "Book Now" is site chrome and doesn't count, and each event's ticket button is that event's primary action, so lists of events can show one each. Rule in CLAUDE.md now reads "one per content section". Don't flag the nav button sitting next to the hero button or a ticket button.
 - Nu validator errors for `image-set()` in hero and photo-break backgrounds. The validator's CSS parser is out of date; `image-set()` with `type()` is valid and has a plain `url()` fallback before it.
 - `<meta name="theme-color" content="#f5f3ee">` and the `%230d0d0d` stroke in the select-arrow SVG data URI use raw colours. CSS variables cannot work in either place.
 - Mixcloud cover images have no width/height. They sit in fixed 1:1 `aspect-ratio` boxes, so they cause no layout shift.

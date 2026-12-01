@@ -50,7 +50,7 @@ p { text-wrap: pretty; }
 .tk-nav-links { display:flex; gap:32px; list-style:none; flex-wrap:wrap; }
 .tk-nav-links a { color:var(--tk-dim); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
 .tk-nav-links a:hover { color:var(--tk-ink); }
-.tk-nav-cta { background:var(--tk-ink); color:var(--tk-bg); padding:9px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:background 0.2s, color 0.2s; }
+.tk-nav-cta { background:var(--tk-ink); color:var(--tk-bg); padding:14px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:background 0.2s, color 0.2s; }
 .tk-nav-cta:hover { background:var(--tk-gold-deep); color:var(--tk-white); }
 .tk-gold { color:var(--tk-gold) !important; }
 
@@ -103,7 +103,7 @@ p { text-wrap: pretty; }
 
 /* SHARED BITS */
 [hidden] { display:none !important; }
-.tk-sr { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.tk-sr { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; border:0 !important; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; } /* !important: stays hidden inside forms that size every input */
 .tk-section-label { font-size:12px; letter-spacing:0.25em; text-transform:uppercase; color:var(--tk-dim); margin:0 0 10px; }
 
 /* EVENTS LIST (/events/) */
@@ -125,9 +125,9 @@ p { text-wrap: pretty; }
 @keyframes tk-icon-float { 0%,100% { transform:translateY(0) rotate(-8deg); } 50% { transform:translateY(-5px) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .tk-event-icon { animation:none; transform:rotate(-8deg); } }
 .tk-event-venue { font-size:16px; line-height:1.5; letter-spacing:0.01em; color:var(--tk-text-2); }
-.tk-event-ticket { background:var(--tk-ink); color:var(--tk-bg); padding:9px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; flex-shrink:0; display:inline-block; transition:background 0.2s, color 0.2s; }
+.tk-event-ticket { background:var(--tk-ink); color:var(--tk-bg); padding:14px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; flex-shrink:0; display:inline-block; transition:background 0.2s, color 0.2s; }
 .tk-event-ticket:hover { background:var(--tk-gold-deep); color:var(--tk-white); }
-.tk-event-ticket-dim { background:transparent; color:var(--tk-faint); padding:9px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; flex-shrink:0; border:0.5px solid var(--tk-border); display:inline-block; }
+.tk-event-ticket-dim { background:transparent; color:var(--tk-faint); padding:14px 20px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; flex-shrink:0; border:0.5px solid var(--tk-border); display:inline-block; }
 .tk-event-month { font-family:var(--tk-font-display); font-size:14px; letter-spacing:0.2em; text-transform:uppercase; color:var(--tk-gold-deep); padding:14px 52px; border-top:0.5px solid var(--tk-border); }
 .tk-event-row-past .tk-event-date, .tk-event-row-past .tk-event-name { color:var(--tk-faint); }
 .tk-events-empty { padding:20px 52px; border-top:0.5px solid var(--tk-border); font-size:15px; color:var(--tk-dim); }
@@ -211,7 +211,7 @@ p { text-wrap: pretty; }
 .tk-signup-fields input { flex:1; min-width:0; background:var(--tk-bg); border:0.5px solid var(--tk-border-strong); border-right:none; border-radius:0; color:var(--tk-text); padding:13px 16px; font-family:var(--tk-font-body); font-size:16px; font-weight:300; outline:none; transition:border-color 0.2s, box-shadow .2s; }
 .tk-signup-fields input::placeholder { color:var(--tk-faint); }
 .tk-signup-fields input:focus { border-color:rgba(var(--tk-black-rgb),0.5); box-shadow:0 0 0 3px rgba(var(--tk-gold-rgb),0.14); }
-.tk-signup-fields button { background:var(--tk-ink); color:var(--tk-bg); padding:13px 22px; font-family:var(--tk-font-body); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer; white-space:nowrap; transition:background 0.2s; }
+.tk-signup-fields button { background:var(--tk-ink); color:var(--tk-bg); padding:14px 22px; font-family:var(--tk-font-body); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer; white-space:nowrap; transition:background 0.2s; }
 .tk-signup-fields button:hover:not(:disabled) { background:var(--tk-gold-deep); color:var(--tk-white); }
 .tk-signup-fields button:disabled { cursor:default; opacity:0.7; }
 .tk-signup-status { font-size:15px; color:var(--tk-gold-deep); margin-top:10px; }

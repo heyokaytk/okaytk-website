@@ -60,11 +60,16 @@
     "name": "OKAY TK",
     "url": "https://www.okaytk.com/"
   },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Another OKAY Event"
+  },
   "endDate": "2026-12-27T00:00:00-04:00",
   "offers": {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     "url": "https://www.bloomtickets.ca/event/5192",
-    "price": "10",
+    "lowPrice": "10",
+    "highPrice": "15",
     "priceCurrency": "CAD",
     "availability": "https://schema.org/InStock"
   }
@@ -98,6 +103,10 @@
     "@id": "https://www.okaytk.com/#person",
     "name": "OKAY TK",
     "url": "https://www.okaytk.com/"
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Another OKAY Event"
   },
   "endDate": "2027-01-01T01:30:00-04:00",
   "offers": {
@@ -169,7 +178,7 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 .tk-mobile-menu a { font-size:13px; font-weight:500; color:var(--tk-dim); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; padding:14px 0; border-bottom:1px solid var(--tk-border); }
 .tk-mobile-menu a:last-child { border-bottom:none; }
 .tk-mobile-menu a:hover { color:var(--tk-gold-deep); }
-.tk-mobile-cta { background:var(--tk-ink) !important; color:var(--tk-bg) !important; text-align:center; padding:13px 0 !important; margin-top:8px; border-bottom:none !important; }
+.tk-mobile-cta { background:var(--tk-ink) !important; color:var(--tk-bg) !important; text-align:center; padding:14px 0 !important; margin-top:8px; border-bottom:none !important; }
 
 /* HERO */
 .tk-hero { position:relative; min-height:88vh; display:flex; align-items:flex-end; overflow:hidden; }
@@ -205,7 +214,7 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 @media (prefers-reduced-motion: reduce) { .tk-next-up-live .tk-next-up-when::before { animation:none; } }
 .tk-hero-tagline { font-size:16px; line-height:1.7; color:var(--tk-text); max-width:400px; margin:20px 0 36px; font-style:italic; }
 .tk-hero-actions { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-.tk-btn-primary { background:var(--tk-ink); color:var(--tk-bg); padding:13px 28px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; display:inline-block; border:none; cursor:pointer; transition:background 0.2s, color 0.2s, transform .2s; }
+.tk-btn-primary { background:var(--tk-ink); color:var(--tk-bg); padding:14px 28px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; display:inline-block; border:none; cursor:pointer; transition:background 0.2s, color 0.2s, transform .2s; }
 .tk-btn-primary:hover { background:var(--tk-gold-deep); color:var(--tk-white); transform:translateY(-2px); }
 .tk-btn-ghost { position:relative; color:var(--tk-text); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer; opacity:0.7; transition:opacity 0.2s; }
 .tk-btn-ghost:hover { opacity:1; }
@@ -619,6 +628,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
       <label for="tk-message">Your message</label>
       <textarea id="tk-message" name="message" placeholder="Your message *" rows="5" required></textarea>
       <input type="hidden" name="_subject" value="New Booking Inquiry — OKAY TK Website">
+      <input type="text" name="_gotcha" class="tk-sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="tk-form-note">* Required</p>
       <button type="submit" id="tkSubmit" class="tk-shimmer">Send Message</button>
       <div id="tkSuccess" role="status" aria-live="polite">Thanks — I'll get back to you soon.</div>
