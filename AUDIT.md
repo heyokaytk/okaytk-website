@@ -15,7 +15,7 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- **Em dash in the booking form's thank-you message:** "Thanks — I'll get back to you soon." Proposal: "Thanks! I'll get back to you soon." (2026-12-01)
+- Nothing open.
 
 ### Backlog (agent can do later)
 
@@ -38,6 +38,7 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - 2026-12-01 (TK approved): Event schema has `organizer`, defaulting to "Another OKAY Event" (override per event with `organizer` in events.json).
 - 2026-12-01 (TK approved): Every event has a short `summary` used for its meta description (all event pages now 102-154 characters, were up to 526). The build warns when `summary` is missing or the description passes 160. /press/ meta description shortened to 120 characters. Documented in CLAUDE.md.
 - 2026-12-01 (TK approved): Booking form has a hidden `_gotcha` honeypot field, like the newsletter forms. `.tk-sr` now keeps its 1px size inside forms that size every input.
+- 2026-12-01 (TK approved): Booking thank-you message changed from "Thanks — I'll get back to you soon." to "Thanks! I'll get back to you soon." No em dashes left in visible site copy.
 
 ## Rejected / by design
 
