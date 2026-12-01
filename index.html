@@ -161,7 +161,8 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 .tk-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
 .tk-hamburger.open span:nth-child(2) { opacity:0; }
 .tk-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-.tk-nav-backdrop { display:none; position:fixed; inset:0; background:rgba(13,13,13,0.35); z-index:var(--tk-z-backdrop); }
+.tk-hamburger::after { content:''; position:absolute; top:50%; left:50%; width:44px; height:44px; transform:translate(-50%, -50%); } /* 44px tap target, invisible */
+.tk-nav-backdrop { display:none; position:fixed; inset:0; background:rgba(var(--tk-ink-rgb),0.35); z-index:var(--tk-z-backdrop); }
 .tk-nav-backdrop.open { display:block; }
 .tk-mobile-menu { display:none; position:fixed; top:65px; left:0; right:0; background:var(--tk-bg); border-bottom:0.5px solid var(--tk-border); padding:8px 24px 20px; flex-direction:column; z-index:var(--tk-z-mobile-menu); box-shadow:var(--tk-shadow); }
 .tk-mobile-menu.open { display:flex; }
@@ -180,15 +181,15 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 .tk-hero-overlay {
   position:absolute; inset:0;
   background:
-    linear-gradient(to right, rgba(245,243,238,0.95) 0%, rgba(245,243,238,0.78) 50%, rgba(245,243,238,0.1) 100%),
-    linear-gradient(to top, rgba(245,243,238,0.55) 0%, rgba(245,243,238,0) 45%);
+    linear-gradient(to right, rgba(var(--tk-bg-rgb),0.95) 0%, rgba(var(--tk-bg-rgb),0.78) 50%, rgba(var(--tk-bg-rgb),0.1) 100%),
+    linear-gradient(to top, rgba(var(--tk-bg-rgb),0.55) 0%, rgba(var(--tk-bg-rgb),0) 45%);
 }
-.tk-hero-content { position:relative; z-index:2; padding:120px 52px 72px; max-width:600px; }
+.tk-hero-content { position:relative; z-index:var(--tk-z-lift); padding:120px 52px 72px; max-width:600px; }
 
 .tk-hero-name { font-family:var(--tk-font-display); font-size:clamp(80px,11vw,128px); line-height:0.9; letter-spacing:0.03em; color:var(--tk-ink); margin:0 0 12px; }
 /* Plain-words line under the name: says what TK does before anything else */
 .tk-hero-role { display:block; margin-top:16px; font-family:var(--tk-font-body); font-size:clamp(19px,2vw,24px); font-weight:500; line-height:1.3; letter-spacing:0; color:var(--tk-ink); max-width:30ch; }
-.tk-next-up { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:22px; padding:8px 8px 8px 14px; background:rgba(245,243,238,0.85); border:0.5px solid var(--tk-gold-deep); color:var(--tk-ink); text-decoration:none; font-size:12px; letter-spacing:0.08em; line-height:1.4; transition:background 0.2s, border-color 0.2s; }
+.tk-next-up { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:22px; padding:8px 8px 8px 14px; background:rgba(var(--tk-bg-rgb),0.85); border:0.5px solid var(--tk-gold-deep); color:var(--tk-ink); text-decoration:none; font-size:12px; letter-spacing:0.08em; line-height:1.4; transition:background 0.2s, border-color 0.2s; }
 .tk-next-up:hover { background:var(--tk-bg); border-color:var(--tk-ink); }
 .tk-next-up { position:relative; }
 .tk-next-up-icon { position:absolute; top:-16px; right:-14px; font-size:24px; line-height:1; pointer-events:none; transform-origin:50% 100%; animation:tk-icon-float 3s ease-in-out infinite; }
@@ -206,8 +207,9 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 .tk-hero-actions { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
 .tk-btn-primary { background:var(--tk-ink); color:var(--tk-bg); padding:13px 28px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; display:inline-block; border:none; cursor:pointer; transition:background 0.2s, color 0.2s, transform .2s; }
 .tk-btn-primary:hover { background:var(--tk-gold-deep); color:var(--tk-white); transform:translateY(-2px); }
-.tk-btn-ghost { color:var(--tk-text); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer; opacity:0.7; transition:opacity 0.2s; }
+.tk-btn-ghost { position:relative; color:var(--tk-text); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer; opacity:0.7; transition:opacity 0.2s; }
 .tk-btn-ghost:hover { opacity:1; }
+.tk-btn-ghost::after { content:''; position:absolute; top:50%; left:50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%); } /* 44px tap target, invisible */
 
 /* Scroll reveal — progressive enhancement only; anything visible on load is untouched */
 [data-reveal].tk-reveal-pending { opacity:0; transform:translateY(22px); transition:opacity .7s var(--tk-ease), transform .7s var(--tk-ease); }
@@ -255,10 +257,10 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
 .tk-mix-row { border:0.5px solid var(--tk-border); transition:border-color 0.2s; }
 .tk-mix-row:hover { border-color:var(--tk-gold); }
 .tk-mix-art { display:block; position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--tk-bg); }
-.tk-mix-badge { position:absolute; top:14px; left:14px; z-index:2; background:var(--tk-gold-deep); color:var(--tk-white); font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; padding:6px 12px; }
+.tk-mix-badge { position:absolute; top:14px; left:14px; z-index:var(--tk-z-lift); background:var(--tk-gold-deep); color:var(--tk-white); font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; padding:6px 12px; }
 .tk-mix-art img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s var(--tk-ease); }
 .tk-mix-row:hover .tk-mix-art img { transform:scale(1.05); }
-.tk-mix-art-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,13,13,0) 45%, rgba(13,13,13,0.7) 100%); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; }
+.tk-mix-art-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--tk-ink-rgb),0) 45%, rgba(var(--tk-ink-rgb),0.7) 100%); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; }
 .tk-mix-row:hover .tk-mix-art-overlay { opacity:1; }
 .tk-mix-art-play { width:48px; height:48px; border-radius:50%; background:var(--tk-gold-deep); display:flex; align-items:center; justify-content:center; transform:scale(0.85); transition:transform 0.3s; }
 .tk-mix-row:hover .tk-mix-art-play { transform:scale(1); }
@@ -300,6 +302,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
 .tk-booking-left { padding:64px 52px; border-right:0.5px solid var(--tk-border); display:flex; flex-direction:column; gap:20px; }
 .tk-booking-title { font-family:var(--tk-font-display); font-size:56px; line-height:0.95; letter-spacing:0.04em; color:var(--tk-ink); margin:0; }
 .tk-booking-sub { font-size:16px; line-height:1.6; color:var(--tk-text); max-width:42ch; }
+.tk-booking-left .tk-section-link { white-space:normal; } /* long link text wraps instead of clipping on narrow screens */
 .tk-booking-right { padding:64px 52px; background:var(--tk-bg); }
 .tk-contact-form { display:flex; flex-direction:column; gap:12px; }
 .tk-contact-form label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
@@ -308,7 +311,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
 .tk-contact-form textarea { background:var(--tk-surface); border:0.5px solid var(--tk-border-input); border-radius:0; color:var(--tk-text); padding:13px 16px; font-family:var(--tk-font-body); font-size:16px; font-weight:300; outline:none; width:100%; box-sizing:border-box; transition:border-color 0.2s, box-shadow .2s; }
 .tk-contact-form input:focus,
 .tk-contact-form select:focus,
-.tk-contact-form textarea:focus { border-color:rgba(0,0,0,0.4); box-shadow:0 0 0 3px rgba(160,120,48,0.14); }
+.tk-contact-form textarea:focus { border-color:rgba(var(--tk-black-rgb),0.4); box-shadow:0 0 0 3px rgba(var(--tk-gold-rgb),0.14); }
 .tk-contact-form input::placeholder,
 .tk-contact-form textarea::placeholder { color:var(--tk-dim); }
 .tk-form-note { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--tk-faint); margin:0; }
@@ -337,7 +340,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
 }
 @media (max-width: 600px) {
   .tk-hero-name { font-size:clamp(56px,16vw,80px); }
-  .tk-hero-overlay { background: linear-gradient(to top, rgba(245,243,238,0.88) 0%, rgba(245,243,238,0.2) 60%, rgba(245,243,238,0.05) 100%); }
+  .tk-hero-overlay { background: linear-gradient(to top, rgba(var(--tk-bg-rgb),0.88) 0%, rgba(var(--tk-bg-rgb),0.2) 60%, rgba(var(--tk-bg-rgb),0.05) 100%); }
   .tk-hero-bg { background-image:image-set(url('IMAGES/hero-mobile.webp') type('image/webp'), url('IMAGES/hero.jpg') type('image/jpeg')); }
   .tk-about-heading, .tk-section-title, .tk-booking-title { font-size:40px; }
   .tk-client-grid { grid-template-columns:repeat(2,1fr); }
@@ -424,11 +427,11 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
 <!-- build:events -->
 <div class="tk-flyer-wall" data-reveal>
   <div class="tk-flyer" data-event-end="2026-12-27T04:00:00.000Z">
-    <a class="tk-flyer-art" href="/events/too-old-for-this-ish-boxing-day-2026-12-26/"><img src="/IMAGES/flyers/too-old-for-this-ish-boxing-day-2026-12-26.jpg" alt="Flyer for Too Old For This Ish: A Boxing Day Dance Party" loading="lazy" decoding="async"></a>
+    <a class="tk-flyer-art" href="/events/too-old-for-this-ish-boxing-day-2026-12-26/"><img src="/IMAGES/flyers/too-old-for-this-ish-boxing-day-2026-12-26.jpg" width="1080" height="1350" alt="Flyer for Too Old For This Ish: A Boxing Day Dance Party" loading="lazy" decoding="async"></a>
     <span class="tk-flyer-cap"><span class="tk-flyer-date">Sat. Dec 26</span><a href="https://www.bloomtickets.ca/event/5192" class="tk-event-ticket tk-flyer-ticket" aria-label="Get tickets: Too Old For This Ish: A Boxing Day Dance Party">Tickets</a></span>
   </div>
   <div class="tk-flyer" data-event-end="2027-01-01T05:30:00.000Z">
-    <a class="tk-flyer-art" href="/events/rnb-new-years-eve-lot-six-2026-12-31/"><img src="/IMAGES/flyers/rnb-new-years-eve-lot-six-2026-12-31.jpg" alt="Flyer for Bump &amp; Grind Presents New Year's Eve at Lot Six" loading="lazy" decoding="async"></a>
+    <a class="tk-flyer-art" href="/events/rnb-new-years-eve-lot-six-2026-12-31/"><img src="/IMAGES/flyers/rnb-new-years-eve-lot-six-2026-12-31.jpg" width="1080" height="1349" alt="Flyer for Bump &amp; Grind Presents New Year's Eve at Lot Six" loading="lazy" decoding="async"></a>
     <span class="tk-flyer-cap"><span class="tk-flyer-date">Thu. Dec 31</span><a href="https://bump-grind-r-b-party.bloomtickets.ca/event/4303" class="tk-event-ticket tk-flyer-ticket" aria-label="Get tickets: Bump &amp; Grind Presents New Year's Eve at Lot Six">Tickets</a></span>
   </div>
 </div>

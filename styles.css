@@ -17,6 +17,12 @@
   --tk-border-strong: rgba(0,0,0,0.25);
   --tk-success-bg: #f0fdf4; --tk-success-line: #bbf7d0; --tk-success-text: #166534;
   --tk-error-bg: #fef2f2;   --tk-error-line: #fecaca;   --tk-error-text: #991b1b;
+  /* RGB channels for translucent tints: rgba(var(--tk-bg-rgb), .9) */
+  --tk-bg-rgb: 245,243,238;     /* = --tk-bg */
+  --tk-ink-rgb: 13,13,13;       /* = --tk-ink */
+  --tk-gold-rgb: 160,120,48;    /* = --tk-gold */
+  --tk-black-rgb: 0,0,0;
+  --tk-white-rgb: 255,255,255;
 
   /* Type */
   --tk-font-display: 'Bebas Neue', sans-serif;
@@ -25,6 +31,7 @@
   /* Effects + layering */
   --tk-shadow: 0 20px 50px -24px rgba(13,13,13,0.35);
   --tk-ease: cubic-bezier(.16,1,.3,1);
+  --tk-z-lift: 2;               /* content raised over an image or overlay */
   --tk-z-nav: 100;
   --tk-z-backdrop: 105;
   --tk-z-mobile-menu: 110;
@@ -38,7 +45,7 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--tk-gold); outline-offset: 3px; }
 
 /* NAV */
-.tk-nav { display:flex; justify-content:space-between; align-items:center; padding:22px 52px; border-bottom:0.5px solid var(--tk-border); position:sticky; top:0; background:rgba(245,243,238,0.96); backdrop-filter:blur(8px); z-index:var(--tk-z-nav); flex-wrap:wrap; gap:16px; }
+.tk-nav { display:flex; justify-content:space-between; align-items:center; padding:22px 52px; border-bottom:0.5px solid var(--tk-border); position:sticky; top:0; background:rgba(var(--tk-bg-rgb),0.96); backdrop-filter:blur(8px); z-index:var(--tk-z-nav); flex-wrap:wrap; gap:16px; }
 .tk-nav-logo { font-family:var(--tk-font-display); font-size:22px; letter-spacing:0.15em; color:var(--tk-ink); text-decoration:none; }
 .tk-nav-links { display:flex; gap:32px; list-style:none; flex-wrap:wrap; }
 .tk-nav-links a { color:var(--tk-dim); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
@@ -49,7 +56,7 @@ p { text-wrap: pretty; }
 
 /* Shimmer: subtle light sweep on hover, shared by primary CTAs */
 .tk-shimmer { position:relative; overflow:hidden; }
-.tk-shimmer::before { content:''; position:absolute; top:0; left:-60%; width:35%; height:100%; background:linear-gradient(115deg, transparent, rgba(255,255,255,0.45), transparent); transform:skewX(-20deg); pointer-events:none; }
+.tk-shimmer::before { content:''; position:absolute; top:0; left:-60%; width:35%; height:100%; background:linear-gradient(115deg, transparent, rgba(var(--tk-white-rgb),0.45), transparent); transform:skewX(-20deg); pointer-events:none; }
 .tk-shimmer:hover::before { animation:tk-shimmer 0.9s var(--tk-ease); }
 @keyframes tk-shimmer { from { left:-60%; } to { left:130%; } }
 @media (prefers-reduced-motion: reduce) {
@@ -65,7 +72,7 @@ p { text-wrap: pretty; }
 /* BLOG INDEX */
 .tk-blog-index { max-width:900px; margin:0 auto; padding-bottom:64px; }
 .tk-blog-row { display:flex; align-items:center; padding:20px 52px; border-top:0.5px solid var(--tk-border); gap:32px; transition:background 0.15s; flex-wrap:wrap; }
-.tk-blog-row:hover { background:rgba(0,0,0,0.03); }
+.tk-blog-row:hover { background:rgba(var(--tk-black-rgb),0.03); }
 .tk-blog-date { font-family:var(--tk-font-display); font-size:15px; letter-spacing:0.1em; color:var(--tk-gold-deep); width:160px; flex-shrink:0; }
 .tk-blog-info { flex:1; min-width:200px; }
 .tk-blog-title { font-family:var(--tk-font-display); font-size:22px; letter-spacing:0.05em; color:var(--tk-ink); margin-bottom:4px; }
@@ -102,7 +109,7 @@ p { text-wrap: pretty; }
 /* EVENTS LIST (/events/) */
 .tk-events-index { max-width:1160px; margin:0 auto; padding-bottom:64px; }
 .tk-event-row { display:flex; align-items:center; padding:20px 52px; border-top:0.5px solid var(--tk-border); gap:32px; transition:background 0.15s; flex-wrap:wrap; }
-.tk-event-row:hover { background:rgba(0,0,0,0.03); }
+.tk-event-row:hover { background:rgba(var(--tk-black-rgb),0.03); }
 .tk-event-date { font-family:var(--tk-font-display); font-size:15px; letter-spacing:0.04em; color:var(--tk-gold-deep); width:220px; flex-shrink:0; }
 .tk-event-countdown { display:block; font-family:var(--tk-font-body); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--tk-gold-deep); margin-top:4px; }
 .tk-event-countdown:empty { display:none; }
@@ -141,7 +148,8 @@ p { text-wrap: pretty; }
 .tk-event-page-flyer img { display:block; width:100%; height:auto; }
 @media (max-width: 760px) {
   .tk-event-page-has-flyer { display:block; }
-  .tk-event-page-flyer { max-width:300px; margin:0 0 32px; transform:none; position:static; }
+  .tk-event-page-flyer { max-width:300px; margin:0 0 32px; transform:none; }
+  .tk-event-page-has-flyer > .tk-event-page-flyer { position:static; } /* must match the sticky rule's specificity, or the flyer follows the scroll and covers the details */
 }
 @media (prefers-reduced-motion: reduce) { .tk-event-page-flyer { transition:none; } }
 .tk-event-page-header { border-bottom:0.5px solid var(--tk-border); padding-bottom:28px; margin-bottom:32px; }
@@ -182,11 +190,13 @@ p { text-wrap: pretty; }
 .tk-press-rider div { display:flex; gap:24px; padding:12px 0; border-bottom:0.5px solid var(--tk-border); }
 .tk-press-rider dt { width:140px; flex-shrink:0; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--tk-dim); padding-top:3px; }
 .tk-press-rider dd { font-size:16px; }
-.tk-press-photos { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.tk-press-photos img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center top; display:block; border:0.5px solid var(--tk-border); margin-bottom:12px; transition:opacity 0.2s; }
+.tk-press-photos { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.tk-press-photos img { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center top; display:block; border:0.5px solid var(--tk-border); margin-bottom:12px; transition:opacity 0.2s; }
 .tk-press-photos a:hover img { opacity:0.85; }
 .tk-press-photos figcaption { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .tk-press-photos figcaption .tk-section-label { margin:0; letter-spacing:0.15em; }
+.tk-press-photos figcaption .tk-section-link { white-space:normal; } /* wraps on narrow screens instead of clipping */
+.tk-press-photos figcaption .tk-section-link span { white-space:nowrap; }
 .tk-press-socials { list-style:none; display:flex; flex-wrap:wrap; gap:14px 24px; margin-top:20px; }
 .tk-press .tk-post-body a { color:var(--tk-gold-deep); text-underline-offset:3px; }
 
@@ -200,7 +210,7 @@ p { text-wrap: pretty; }
 .tk-signup-fields { display:flex; }
 .tk-signup-fields input { flex:1; min-width:0; background:var(--tk-bg); border:0.5px solid var(--tk-border-strong); border-right:none; border-radius:0; color:var(--tk-text); padding:13px 16px; font-family:var(--tk-font-body); font-size:16px; font-weight:300; outline:none; transition:border-color 0.2s, box-shadow .2s; }
 .tk-signup-fields input::placeholder { color:var(--tk-faint); }
-.tk-signup-fields input:focus { border-color:rgba(0,0,0,0.5); box-shadow:0 0 0 3px rgba(160,120,48,0.14); }
+.tk-signup-fields input:focus { border-color:rgba(var(--tk-black-rgb),0.5); box-shadow:0 0 0 3px rgba(var(--tk-gold-rgb),0.14); }
 .tk-signup-fields button { background:var(--tk-ink); color:var(--tk-bg); padding:13px 22px; font-family:var(--tk-font-body); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer; white-space:nowrap; transition:background 0.2s; }
 .tk-signup-fields button:hover:not(:disabled) { background:var(--tk-gold-deep); color:var(--tk-white); }
 .tk-signup-fields button:disabled { cursor:default; opacity:0.7; }
@@ -214,6 +224,15 @@ footer { background:var(--tk-bg); border-top:0.5px solid var(--tk-border); }
 .tk-footer-links a { color:var(--tk-dim); text-decoration:none; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s; }
 .tk-footer-links a:hover { color:var(--tk-ink); }
 .tk-footer-copy { font-size:12px; color:var(--tk-faint); letter-spacing:0.08em; }
+
+/* TAP TARGETS
+   Small text links and buttons get an invisible hit area of at least 44x44px,
+   centred on the element, so they are easy to tap without changing the look.
+   Not for .tk-shimmer buttons: their overflow:hidden clips the hit area. */
+.tk-nav-logo, .tk-section-link, .tk-back-link, .tk-blog-read, .tk-footer-links a, .tk-footer-copy a,
+.tk-event-ticket:not(.tk-shimmer) { position:relative; }
+.tk-nav-logo::after, .tk-section-link::after, .tk-back-link::after, .tk-blog-read::after, .tk-footer-links a::after, .tk-footer-copy a::after,
+.tk-event-ticket:not(.tk-shimmer)::after { content:''; position:absolute; top:50%; left:50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%); }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
@@ -230,7 +249,7 @@ footer { background:var(--tk-bg); border-top:0.5px solid var(--tk-border); }
   .tk-press { padding:40px 24px 72px; }
   .tk-press-clients { grid-template-columns:repeat(2,1fr); }
   .tk-press-two { grid-template-columns:1fr; gap:40px; }
-  .tk-press-photos { grid-template-columns:repeat(2,1fr); }
+  .tk-press-photos { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .tk-signup { padding:28px 24px 32px; }
 }
 @media (max-width: 600px) {
