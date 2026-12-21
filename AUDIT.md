@@ -2,7 +2,7 @@
 
 Running backlog for the monthly website audit. Each run adds a Scores row, moves fixed items to Done, and adds new findings to Open. Items TK has said no to (or that are correct as built) go under Rejected / by design so they are not raised again.
 
-How numbers are measured: every built page (home, /events/ and each event page, /press/, /blog/ and each post), headless Chrome at 320, 360, 390, 414, 768 and 1024px, W3C Nu validator for HTML. Tap targets are counted at 390px across 12 pages, counting the invisible hit area, and skip links inside running text and the honeypot field.
+How numbers are measured: every built page (home, /events/ and each event page, /press/, /blog/ and each post), headless Chrome at 320, 360, 390, 414, 768 and 1024px, W3C Nu validator for HTML (current release, from the `vnu-jar` npm package). Tap targets are counted at 390px across 12 pages, counting the invisible hit area, and skip links inside running text and the honeypot field. From 2026-12-21 the hit area is measured from the element box and its `::after` box, so closely stacked links that share space (see Rejected / by design) are not counted as small.
 
 ## Scores
 
@@ -10,17 +10,20 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-01 (before) | 3 (home 320, press 320-360, event pages: flyer covers details) | 197 | 1 | 1 | 20 / 2 | 11 | 0 | No |
 | 2026-12-01 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-21 (before) | 0 | 3 (/events/ past event names) | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-21 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
 
 ## Open
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- Nothing open.
+- NYE at Lot Six is out of date against Bloom Tickets (checked 2026-12-21). Site says $100; Bloom sells Tier 1 General Admission at $60 and says "2027 Season Passes are closed". The page still says "Last week for a free 2027 Season Pass: tickets bought by Dec 15 include one", and "every ticket includes ... fast-track entry to the after party", while Bloom says fast track is for season pass holders. Proposed: `price` 60, drop the season pass sentence, confirm the fast-track line. (2026-12-21)
+- Boxing Day shows "$10–15". Bloom shows Early Bird sold out and General Admission at $11.38, the same as Early Bird. Confirm the range is still right, or set `price` 10 and remove `priceMax`. (2026-12-21)
+- EPK link on /press/ says "Download EPK (PDF, 8 MB)". The PDF is now 1.6 MB. Proposed: "Download EPK (PDF, 1.6 MB)". (2026-12-21)
+- /blog/ is the only page with no booking link and no newsletter signup. Proposed: add the same signup block the posts use. Also its meta description is 42 characters ("Thoughts, stories, and notes from OKAY TK."). Proposed: "Notes, mixes and stories from OKAY TK, a Halifax DJ and event curator." And the first post's title tag is "Welcome to the Blog" with no name in it. Proposed: "Welcome to the Blog - OKAY TK". (2026-12-21)
 
 ### Backlog (agent can do later)
 
-- EPK PDF is 7.7 MB. Try a visually identical recompression of its images next run. (2026-12-01)
-- Mixcloud player embed on the August blog post logs console errors in the audit sandbox because its API is blocked there. Check in a real browser next run before treating it as a site issue. (2026-12-01)
 - Past events keep `availability: InStock` in their schema. Google ignores past events, so low priority. (2026-12-01)
 
 ## Done
@@ -40,6 +43,10 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - 2026-12-01 (TK approved): Booking form has a hidden `_gotcha` honeypot field, like the newsletter forms. `.tk-sr` now keeps its 1px size inside forms that size every input.
 - 2026-12-01 (TK approved): Booking thank-you message changed from "Thanks — I'll get back to you soon." to "Thanks! I'll get back to you soon." No em dashes left in visible site copy.
 
+- 2026-12-21: Past event names on /events/ (and any single-line event name) were 27px tall tap targets. They now get the same invisible 44px hit area as other small links. No visual change (screenshots compared). Tap targets under 44px: 3 to 0.
+- 2026-12-21: EPK PDF recompressed: the four photos were stored lossless; now JPEG quality 92 at the same pixel size. 7,703 KB to 1,594 KB. Rendered pages compare at 50-53 dB PSNR (visually identical).
+- 2026-12-21: /blog/ now has `Blog` and `BreadcrumbList` schema; each post adds a `BreadcrumbList`.
+
 ## Rejected / by design
 
 - One primary CTA per view (decided 2026-12-01): the nav "Book Now" is site chrome and doesn't count, and each event's ticket button is that event's primary action, so lists of events can show one each. Rule in CLAUDE.md now reads "one per content section". Don't flag the nav button sitting next to the hero button or a ticket button.
@@ -51,3 +58,5 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - Formspree endpoint returns 405 to a GET request. It only accepts POST; this is expected.
 - Cloudflare-injected analytics do not appear in source (settled).
 - `.ics` DTSTAMP equals the event start, so builds stay byte-for-byte reproducible.
+- Mixcloud player console errors (homepage and the August post). They come from inside Mixcloud's own iframe (player-widget.mixcloud.com calling app.mixcloud.com), not from site code, so nothing in the repo can fix them. (2026-12-21)
+- Ticketmaster returns 403 to scripted link checks (bot protection). Only the past Wanderers event uses it. (2026-12-21)
