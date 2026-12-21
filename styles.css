@@ -230,9 +230,9 @@ footer { background:var(--tk-bg); border-top:0.5px solid var(--tk-border); }
    centred on the element, so they are easy to tap without changing the look.
    Not for .tk-shimmer buttons: their overflow:hidden clips the hit area. */
 .tk-nav-logo, .tk-section-link, .tk-back-link, .tk-blog-read, .tk-footer-links a, .tk-footer-copy a,
-.tk-event-ticket:not(.tk-shimmer) { position:relative; }
+.tk-event-name a, .tk-event-ticket:not(.tk-shimmer) { position:relative; }
 .tk-nav-logo::after, .tk-section-link::after, .tk-back-link::after, .tk-blog-read::after, .tk-footer-links a::after, .tk-footer-copy a::after,
-.tk-event-ticket:not(.tk-shimmer)::after { content:''; position:absolute; top:50%; left:50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%); }
+.tk-event-name a::after, .tk-event-ticket:not(.tk-shimmer)::after { content:''; position:absolute; top:50%; left:50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%); }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
