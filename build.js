@@ -603,6 +603,12 @@ ${footer()}
 </html>`;
 }
 
+// Shown when there are no upcoming events. When there are, it ships hidden and
+// site.js reveals it if every listed event ends before the next build.
+const EVENTS_EMPTY_TEXT = 'New dates are on the way. Sign up below to hear first.';
+const EVENTS_EMPTY = `  <p class="tk-events-empty">${EVENTS_EMPTY_TEXT}</p>`;
+const EVENTS_EMPTY_HIDDEN = `\n  <p class="tk-events-empty" data-events-empty hidden>${EVENTS_EMPTY_TEXT}</p>`;
+
 function eventsIndex(upcoming, past) {
   const pastRows = past.slice().reverse().map(e => `  <div class="tk-event-row tk-event-row-past">
     <div class="tk-event-date">${longDate(e.start)}</div>
@@ -635,7 +641,7 @@ ${nav()}
       <h1 class="tk-section-title">UPCOMING EVENTS</h1>
     </div>
   </div>
-${upcoming.length ? eventList(upcoming, 2) : '  <p class="tk-events-empty">New dates are on the way. Sign up below to hear first.</p>'}
+${upcoming.length ? eventList(upcoming, 2) + EVENTS_EMPTY_HIDDEN : EVENTS_EMPTY}
 ${signup('events')}
 ${past.length ? `  <div class="tk-section-header">
     <div>
@@ -894,7 +900,7 @@ console.log('  ✓ /press/');
 let index = fs.readFileSync(INDEX_FILE, 'utf8');
 index = inject(index, 'events-schema', upcoming.filter(e => !isPrivate(e)).map(eventSchema).map(jsonLd).join('\n'));
 index = inject(index, 'next-up', nextUp(upcoming));
-index = inject(index, 'events', upcoming.length ? flyerWall(upcoming) + eventList(upcoming) : '  <p class="tk-events-empty">New dates are on the way. Sign up below to hear first.</p>');
+index = inject(index, 'events', upcoming.length ? flyerWall(upcoming) + eventList(upcoming) + EVENTS_EMPTY_HIDDEN : EVENTS_EMPTY);
 index = inject(index, 'signup', signup('homepage'));
 index = inject(index, 'blog-teaser', blogTeaser(posts));
 index = inject(index, 'clients', press.clients.map(c => `    <div class="tk-client-tile">${esc(c.toUpperCase())}</div>`).join('\n'));
