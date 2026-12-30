@@ -94,5 +94,20 @@
     "description": "Bump & Grind's first ever New Year's Eve party, after nine years of R&B nights. It's intimate: only 100 tickets and no door sales. Ring in 2027 with throwbacks, slow jams, sing-a-longs, and a midnight countdown. Every ticket includes entry, one drink ticket, hors d'oeuvres, and 5x entries into the B&G Grand Prize draw. Final tier now on sale. 19+, valid government ID required.",
     "summary": "Bump & Grind's first New Year's Eve party at Lot Six. Only 100 tickets, with a drink and hors d'oeuvres. 19+.",
     "flyer": "/IMAGES/flyers/rnb-new-years-eve-lot-six-2026-12-31.jpg"
+  },
+  {
+    "slug": "bump-grind-valentines-2027-02-13",
+    "name": "Bump & Grind Presents: Valentine's Edition",
+    "start": "2027-02-13T21:00",
+    "end": "2027-02-14T01:00",
+    "venue": "The Marquee Club",
+    "street": "2037 Gottingen Street",
+    "area": "Halifax",
+    "admission": "tickets",
+    "ticketUrl": "https://bump-grind-r-b-party.bloomtickets.ca/event/6094",
+    "icon": "❤️",
+    "description": "Halifax's original R&B party is back at The Marquee for Valentine's weekend. Expect R&B all night long: throwbacks, slow jams, sing-a-longs and favourites from start to finish, dancing right into Valentine's Day at midnight. Plus a special guest, announced soon. Orders of 4+ tickets get 10% off automatically. 19+, valid government ID required.",
+    "summary": "Bump & Grind's Valentine's Edition at The Marquee: R&B all night, plus a special guest. 19+.",
+    "flyer": "/IMAGES/flyers/bump-grind-valentines-2027-02-13.jpg"
   }
 ]

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OKAY TK//okaytk.com//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bump-grind-valentines-2027-02-13@okaytk.com
+DTSTAMP:20270214T010000Z
+DTSTART:20270214T010000Z
+DTEND:20270214T050000Z
+SUMMARY:Bump & Grind Presents: Valentine's Edition
+LOCATION:The Marquee Club\, 2037 Gottingen Street\, Halifax\, NS
+DESCRIPTION:Halifax's original R&B party is back at The Marquee for Valentine's weekend. Expect R&B all night long: throwbacks\, slow jams\, sing-a-longs and favourites from start to finish\, dancing right into Valentine's Day at midnight. Plus a special guest\, announced soon. Orders of 4+ tickets get 10% off automatically. 19+\, valid government ID required.
+URL:https://www.okaytk.com/events/bump-grind-valentines-2027-02-13/
+END:VEVENT
+END:VCALENDAR
