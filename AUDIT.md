@@ -10,20 +10,29 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-01 (before) | 3 (home 320, press 320-360, event pages: flyer covers details) | 197 | 1 | 1 | 20 / 2 | 11 | 0 | No |
 | 2026-12-01 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-14 (before) | 0 | 3 (/events/ past event links, 27px tall) | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-14 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
 
 ## Open
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- Nothing open.
+- **NYE season pass line expires Dec 15.** events.json `description` for `rnb-new-years-eve-lot-six-2026-12-31` says "Last week for a free 2027 Season Pass: tickets bought by Dec 15 include one, while they last, ...". From Dec 16 it is wrong. Proposal: delete that sentence and rebuild on Dec 16 (or sooner if the 50 passes run out). Bloom also says the pass goes to the "first 50 tickets only"; the site says "while they last". (2026-12-14)
+- **Boxing Day price may be stale.** Site shows "$10–15". Bloom (checked 2026-12-14): Early Bird sold out, General Admission $11.38 incl. fees, no $15 tier visible. Proposal: set `price` to the current GA price and drop `priceMax`, or confirm a $15 tier is still coming. (2026-12-14)
+- **NYE description says "after nine years of R&B nights"; Bloom says "Ten years of Bump & Grind".** Pick one. (2026-12-14)
+- **Blog SEO copy.** Blog post `<title>`s have no brand ("Welcome to the Blog"); every other page ends in "- OKAY TK". Blog index meta description is 42 characters ("Thoughts, stories, and notes from OKAY TK."). Proposal: add " - OKAY TK" to post titles in build.js, and use "Notes from OKAY TK, Halifax DJ and event curator: mix stories, event recaps and DJ culture." (2026-12-14)
 
 ### Backlog (agent can do later)
 
-- EPK PDF is 7.7 MB. Try a visually identical recompression of its images next run. (2026-12-01)
-- Mixcloud player embed on the August blog post logs console errors in the audit sandbox because its API is blocked there. Check in a real browser next run before treating it as a site issue. (2026-12-01)
+- Mixcloud player embeds (homepage and August blog post) log console errors in the audit sandbox. Confirmed 2026-12-14 that every error comes from inside the Mixcloud iframe (React #520, blocked app.mixcloud.com calls); with Mixcloud blocked, the site's own code logs none. Still needs one look in a real browser. (2026-12-01)
+- Last blog post is from August. Fresh posts (event recaps, monthly mix notes) would help search and give planners something recent. (2026-12-14)
 - Past events keep `availability: InStock` in their schema. Google ignores past events, so low priority. (2026-12-01)
 
 ## Done
+
+- 2026-12-14: /events/ past event names (single-line links, 27px tall at 390px) get the invisible 44x44px hit area. Tap targets under 44px: 3 to 0.
+- 2026-12-14: EPK PDF 7,703 KB to 1,507 KB. Four photos were stored uncompressed; now JPEG quality 90, 4:4:4, same pixel size. Rendered pages match the original at 49-52 dB PSNR; text and page count identical.
+- 2026-12-14: Checked: generated output current (2 upcoming, 5 past), Event JSON-LD parses on all pages, all .ics files present, both live ticket links load (Bloom), sitemap and llms.txt current, canonicals on www, one H1 per page, 0 HTML errors besides the known image-set() parser issue.
 
 - 2026-12-01: Event pages on phones (760px and under): the flyer stayed `position:sticky`, followed the scroll and covered the Where/Entry box and the Get Tickets button. The mobile `position:static` rule lost on specificity; fixed.
 - 2026-12-01: Homepage at 320px: "Event planners: see the press kit" link could not wrap and pushed the booking section 13px past the screen edge. It now wraps.
@@ -50,4 +59,6 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - Overlapping hit areas between closely stacked links (wrapped footer links, the two booking-section links): a tap in the gap goes to the nearer link. Expected with this technique; targets still meet WCAG 2.5.8 spacing.
 - Formspree endpoint returns 405 to a GET request. It only accepts POST; this is expected.
 - Cloudflare-injected analytics do not appear in source (settled).
+- Past event pages keep the ticket link in their markup; CSS hides it (`.tk-event-past .tk-event-page-cta`). Not a bug.
+- Hidden `_subject` values ("Newsletter signup — okaytk.com", "New Booking Inquiry — OKAY TK Website") contain em dashes. They are email subjects TK receives, not site copy, and changing them could break inbox filters.
 - `.ics` DTSTAMP equals the event start, so builds stay byte-for-byte reproducible.
