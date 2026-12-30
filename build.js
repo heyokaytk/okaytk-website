@@ -466,7 +466,7 @@ ${head({
     url,
     image: `${SITE_URL}${post.image || DEFAULT_IMAGE}`,
     author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'OKAY TK', url: `${SITE_URL}/` },
-  }],
+  }, breadcrumbs([['Home', `${SITE_URL}/`], ['Blog', `${SITE_URL}/blog/`], [post.title, url]])],
 })}
 <body>
 ${nav()}
@@ -506,6 +506,14 @@ ${head({
   title: 'Blog - OKAY TK',
   description: 'Thoughts, stories, and notes from OKAY TK.',
   canonicalUrl: `${SITE_URL}/blog/`,
+  schema: [{
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'OKAY TK Blog',
+    url: `${SITE_URL}/blog/`,
+    author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'OKAY TK', url: `${SITE_URL}/` },
+    blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}/blog/${p.slug}/`, datePublished: new Date(p.date).toISOString().split('T')[0] })),
+  }, breadcrumbs([['Home', `${SITE_URL}/`], ['Blog', `${SITE_URL}/blog/`]])],
 })}
 <body>
 ${nav()}
