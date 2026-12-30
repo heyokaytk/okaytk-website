@@ -17,14 +17,9 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- NYE at Lot Six (urgent, event is Dec 31): the site does not match the ticket page as of Dec 28. (2026-12-28)
-  - Price: site says $100. The $100 tier (with Season Pass) and Tier 1 are sold out; Tier 2 is $70 and goes up after. Proposed: `"price": 70` in events.json.
-  - Season Pass line ("Last week for a free 2027 Season Pass: tickets bought by Dec 15...") is out of date. Season passes are closed. Proposed: remove the sentence.
-  - After party: site says every ticket includes fast-track entry to The Toothy Moose. Ticket page says that is for season pass holders only. Proposed: remove it from the list of what every ticket includes.
-  - Site says "after nine years of R&B nights"; ticket page says "Ten years of Bump & Grind". Proposed: "ten years".
-  - Ticket page adds 5x entries into the B&G Grand Prize (draw Dec 30). Optional: add it.
+- NYE "after nine years of R&B nights": the ticket page says "Ten years of Bump & Grind". TK fixed the rest of the NYE details on Dec 30; this one line is still different. Proposed: "ten years", unless nine is right. (2026-12-28)
+- Homepage flyer wall at 320px with two flyers side by side: each Tickets button sticks out 15-18px past its flyer, and the left one overlaps the right flyer by 2px. While web fonts load, the right one also runs 17px off the screen. Fix options: let the button wrap under the date at narrow widths (caption grows from 28 to 55px tall at 320), or use a single flyer column under 360px. Design change, so not made. (2026-12-30)
 - Press kit link says "Download EPK (PDF, 8 MB)". The PDF is now 1.5 MB. Proposed: "PDF, 1.5 MB" (in build.js). (2026-12-28)
-- No upcoming events after NYE. From Jan 1 the homepage and /events/ will show "New dates are on the way. Sign up below to hear first." Add 2027 dates to events.json when you have them. (2026-12-28)
 - Blog SEO: post titles have no brand ("Welcome to the Blog"), and /blog/ has a 42-character meta description. Proposed: titles like "Welcome to the Blog - OKAY TK" and a /blog/ description of about 120 characters. (2026-12-28)
 
 ### Backlog (agent can do later)
@@ -55,6 +50,8 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - 2026-12-28: Hero "Next up" badge gets an invisible 44px-tall hit area (was 41px at 768px).
 - 2026-12-28: Homepage Clientele grid at 320-360px clipped 2px while the web fonts load (fallback font is wider). Columns are now `minmax(0,1fr)`; no change once Bebas Neue loads.
 - 2026-12-28: EPK PDF recompressed: photos re-encoded as JPEG quality 90 at the same pixel size. 7,703 KB to 1,507 KB. Page renders compared: PSNR 47.4 / 50.9 dB, SSIM 0.992 / 0.997.
+- 2026-12-30 (TK): NYE price (final tier $80), closed Season Pass line removed, inclusions matched to the ticket page. Valentine's Edition (Feb 13) added, so the events list is not empty after NYE.
+- 2026-12-30: Merged main (TK's NYE and Valentine's changes) into the audit branch and rebuilt. Valentine's page: one H1, schema parses, 0 tap targets under 44px, 0 HTML errors.
 - 2026-12-28: Mixcloud iframe titles (screen reader names) used an em dash; now a regular hyphen.
 
 ## Rejected / by design
