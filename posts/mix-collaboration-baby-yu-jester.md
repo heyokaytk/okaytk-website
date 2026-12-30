@@ -39,7 +39,7 @@ This won't be the last one. There's more collabs like this coming.
 ---
 
 <div class="tk-post-embed">
-<iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fheyokaytk%2Fbump-grind-rb-mix-august-2026-okay-tk-x-baby-yu-x-jester%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix — August 2026"></iframe>
+<iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fheyokaytk%2Fbump-grind-rb-mix-august-2026-okay-tk-x-baby-yu-x-jester%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix - August 2026"></iframe>
 </div>
 
 New to Baby Yu or Jester? Follow them: [@djbabyyu](https://www.instagram.com/djbabyyu) and [@thisisjester](https://www.instagram.com/thisisjester).

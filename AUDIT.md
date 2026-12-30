@@ -2,7 +2,7 @@
 
 Running backlog for the monthly website audit. Each run adds a Scores row, moves fixed items to Done, and adds new findings to Open. Items TK has said no to (or that are correct as built) go under Rejected / by design so they are not raised again.
 
-How numbers are measured: every built page (home, /events/ and each event page, /press/, /blog/ and each post), headless Chrome at 320, 360, 390, 414, 768 and 1024px, W3C Nu validator for HTML. Tap targets are counted at 390px across 12 pages, counting the invisible hit area, and skip links inside running text and the honeypot field.
+How numbers are measured: every built page (home, /events/ and each event page, /press/, /blog/ and each post), headless Chrome at 320, 360, 390, 414, 768 and 1024px, W3C Nu validator for HTML. Tap targets are counted at 390px across 12 pages, counting the invisible hit area, and skip links inside running text and the honeypot field. Mobile layout is checked twice: with the Google web fonts loaded and with them blocked (what a phone shows while fonts load, or if they fail).
 
 ## Scores
 
@@ -10,17 +10,21 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-01 (before) | 3 (home 320, press 320-360, event pages: flyer covers details) | 197 | 1 | 1 | 20 / 2 | 11 | 0 | No |
 | 2026-12-01 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
+| 2026-12-28 (before) | 1 (home 320-360 before web fonts load: Clientele grid, 2px) | 3 (past event names on /events/, 27px tall) | 0 | 0 | 0 / 0 | 0 | 0 | Yes (Boxing Day still listed as upcoming) |
+| 2026-12-28 (after) | 0 | 0 | 0 | 0 | 0 / 0 | 0 | 0 | No |
 
 ## Open
 
 ### Needs TK (visible copy, prices, event details or design)
 
-- Nothing open.
+- NYE "after nine years of R&B nights": the ticket page says "Ten years of Bump & Grind". TK fixed the rest of the NYE details on Dec 30; this one line is still different. Proposed: "ten years", unless nine is right. (2026-12-28)
+- Homepage flyer wall at 320px with two flyers side by side: each Tickets button sticks out 15-18px past its flyer, and the left one overlaps the right flyer by 2px. While web fonts load, the right one also runs 17px off the screen. Fix options: let the button wrap under the date at narrow widths (caption grows from 28 to 55px tall at 320), or use a single flyer column under 360px. Design change, so not made. (2026-12-30)
+- Press kit link says "Download EPK (PDF, 8 MB)". The PDF is now 1.5 MB. Proposed: "PDF, 1.5 MB" (in build.js). (2026-12-28)
+- Blog SEO: post titles have no brand ("Welcome to the Blog"), and /blog/ has a 42-character meta description. Proposed: titles like "Welcome to the Blog - OKAY TK" and a /blog/ description of about 120 characters. (2026-12-28)
 
 ### Backlog (agent can do later)
 
-- EPK PDF is 7.7 MB. Try a visually identical recompression of its images next run. (2026-12-01)
-- Mixcloud player embed on the August blog post logs console errors in the audit sandbox because its API is blocked there. Check in a real browser next run before treating it as a site issue. (2026-12-01)
+- Desktop nav links (About, Events, Mixes, Clientele, Blog) are 16px tall at 1024px. Fine for a mouse; a tablet held sideways would use them by touch. Low priority. (2026-12-28)
 - Past events keep `availability: InStock` in their schema. Google ignores past events, so low priority. (2026-12-01)
 
 ## Done
@@ -40,6 +44,16 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - 2026-12-01 (TK approved): Booking form has a hidden `_gotcha` honeypot field, like the newsletter forms. `.tk-sr` now keeps its 1px size inside forms that size every input.
 - 2026-12-01 (TK approved): Booking thank-you message changed from "Thanks — I'll get back to you soon." to "Thanks! I'll get back to you soon." No em dashes left in visible site copy.
 
+- 2026-12-28: Rebuilt. Boxing Day moved to Past; NYE is now "Next up"; Boxing Day removed from homepage Event schema, /events/ ItemList and llms.txt.
+- 2026-12-28: After the last listed event ends and before the next build, the homepage and /events/ showed an empty Upcoming section (and the homepage flyer wall was blank). The build now ships the existing "New dates are on the way" note hidden, and site.js shows it (and hides the empty flyer wall) once every listed event has ended. Tested with the clock set to Jan 2, 2027.
+- 2026-12-28: Event name links (homepage and /events/, upcoming and past) get the invisible 44px hit area. Tap targets under 44px at 390px: 3 to 0.
+- 2026-12-28: Hero "Next up" badge gets an invisible 44px-tall hit area (was 41px at 768px).
+- 2026-12-28: Homepage Clientele grid at 320-360px clipped 2px while the web fonts load (fallback font is wider). Columns are now `minmax(0,1fr)`; no change once Bebas Neue loads.
+- 2026-12-28: EPK PDF recompressed: photos re-encoded as JPEG quality 90 at the same pixel size. 7,703 KB to 1,507 KB. Page renders compared: PSNR 47.4 / 50.9 dB, SSIM 0.992 / 0.997.
+- 2026-12-30 (TK): NYE price (final tier $80), closed Season Pass line removed, inclusions matched to the ticket page. Valentine's Edition (Feb 13) added, so the events list is not empty after NYE.
+- 2026-12-30: Merged main (TK's NYE and Valentine's changes) into the audit branch and rebuilt. Valentine's page: one H1, schema parses, 0 tap targets under 44px, 0 HTML errors.
+- 2026-12-28: Mixcloud iframe titles (screen reader names) used an em dash; now a regular hyphen.
+
 ## Rejected / by design
 
 - One primary CTA per view (decided 2026-12-01): the nav "Book Now" is site chrome and doesn't count, and each event's ticket button is that event's primary action, so lists of events can show one each. Rule in CLAUDE.md now reads "one per content section". Don't flag the nav button sitting next to the hero button or a ticket button.
@@ -51,3 +65,6 @@ How numbers are measured: every built page (home, /events/ and each event page, 
 - Formspree endpoint returns 405 to a GET request. It only accepts POST; this is expected.
 - Cloudflare-injected analytics do not appear in source (settled).
 - `.ics` DTSTAMP equals the event start, so builds stay byte-for-byte reproducible.
+- Mixcloud player console errors (checked on the live site 2026-12-28 with a desktop Chrome user agent): CORS errors on Mixcloud's own app.mixcloud.com tracking calls and an encrypted-media permissions warning, all from inside Mixcloud's iframe. Adding `encrypted-media` to the iframe's `allow` did not clear the warning in testing. Third-party, not fixable from the site.
+- Cloudflare Web Analytics beacon confirmed present on the live site (2026-12-28).
+- Formspree `_subject` values use an em dash. They are email subject lines sent to TK, not site copy.

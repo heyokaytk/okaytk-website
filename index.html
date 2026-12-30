@@ -198,6 +198,7 @@ html.tk-menu-locked, html.tk-menu-locked body { overflow: hidden; height: 100%; 
 .tk-next-up { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-bottom:22px; padding:8px 8px 8px 14px; background:rgba(var(--tk-bg-rgb),0.85); border:0.5px solid var(--tk-gold-deep); color:var(--tk-ink); text-decoration:none; font-size:12px; letter-spacing:0.08em; line-height:1.4; transition:background 0.2s, border-color 0.2s; }
 .tk-next-up:hover { background:var(--tk-bg); border-color:var(--tk-ink); }
 .tk-next-up { position:relative; }
+.tk-next-up::after { content:''; position:absolute; top:50%; left:0; width:100%; height:max(100%, 44px); transform:translateY(-50%); } /* 44px tap target, invisible */
 .tk-next-up-icon { position:absolute; top:-16px; right:-14px; font-size:24px; line-height:1; pointer-events:none; transform-origin:50% 100%; animation:tk-icon-float 3s ease-in-out infinite; }
 .tk-next-up-icon:empty { display:none; }
 
@@ -349,7 +350,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
   .tk-hero-overlay { background: linear-gradient(to top, rgba(var(--tk-bg-rgb),0.88) 0%, rgba(var(--tk-bg-rgb),0.2) 60%, rgba(var(--tk-bg-rgb),0.05) 100%); }
   .tk-hero-bg { background-image:image-set(url('IMAGES/hero-mobile.webp') type('image/webp'), url('IMAGES/hero.jpg') type('image/jpeg')); }
   .tk-about-heading, .tk-section-title, .tk-booking-title { font-size:40px; }
-  .tk-client-grid { grid-template-columns:repeat(2,1fr); }
+  .tk-client-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .tk-stats-grid { grid-template-columns:1fr; }
   .tk-event-ticket, .tk-event-ticket-dim { width:100%; text-align:center; }
   .tk-blog-teaser-row { flex-direction:column; align-items:flex-start; gap:6px; }
@@ -463,6 +464,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
     <a href="https://bump-grind-r-b-party.bloomtickets.ca/event/6094" class="tk-event-ticket tk-shimmer">Get Tickets</a>
   </div>
 </div>
+  <p class="tk-events-empty" data-events-empty hidden>New dates are on the way. Sign up below to hear first.</p>
 <!-- /build:events -->
 <!-- build:signup -->
 <div class="tk-signup" id="newsletter">
@@ -506,7 +508,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
       <div class="tk-mix-body">
         <div class="tk-mix-date">August 2026 - w/ Baby Yu &amp; Jester</div>
         <div class="tk-mix-frame">
-          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-august-2026-okay-tk-x-baby-yu-x-jester%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix — August 2026"></iframe>
+          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-august-2026-okay-tk-x-baby-yu-x-jester%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix - August 2026"></iframe>
         </div>
         <a href="https://www.mixcloud.com/heyokaytk/bump-grind-rb-mix-august-2026-okay-tk-x-baby-yu-x-jester/" target="_blank" rel="noopener" class="tk-section-link">Listen →</a>
       </div>
@@ -519,7 +521,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
       <div class="tk-mix-body">
         <div class="tk-mix-date">July 2026</div>
         <div class="tk-mix-frame">
-          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-july-2026%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix — July 2026"></iframe>
+          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-july-2026%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix - July 2026"></iframe>
         </div>
         <a href="https://www.mixcloud.com/heyokaytk/bump-grind-rb-mix-july-2026/" target="_blank" rel="noopener" class="tk-section-link">Listen →</a>
       </div>
@@ -532,7 +534,7 @@ a.tk-flyer:hover .tk-flyer-art, a.tk-flyer-art:hover { transform:translateY(-4px
       <div class="tk-mix-body">
         <div class="tk-mix-date">June 2026</div>
         <div class="tk-mix-frame">
-          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-june-2026%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix — June 2026"></iframe>
+          <iframe src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&amp;mini=1&amp;light=1&amp;feed=%2Fheyokaytk%2Fbump-grind-rb-mix-june-2026%2F" frameborder="0" allow="autoplay" loading="lazy" title="Bump & Grind R&B Mix - June 2026"></iframe>
         </div>
         <a href="https://www.mixcloud.com/heyokaytk/bump-grind-rb-mix-june-2026/" target="_blank" rel="noopener" class="tk-section-link">Listen →</a>
       </div>

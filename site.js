@@ -41,6 +41,13 @@
   document.querySelectorAll('.tk-event-group').forEach(function (group) {
     if (!group.querySelector('.tk-event-row:not([hidden])')) group.hidden = true;
   });
+  // Every listed event has ended since the last build: show the "new dates" note
+  var empty = document.querySelector('[data-events-empty]');
+  if (empty && rows.length && !next) {
+    empty.hidden = false;
+    var wall = document.querySelector('.tk-flyer-wall');
+    if (wall) wall.hidden = true;
+  }
 
   // Hero "Next up" badge follows the first event that hasn't ended
   var badge = document.querySelector('[data-next-up]');
